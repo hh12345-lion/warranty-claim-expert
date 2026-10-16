@@ -5,6 +5,7 @@ import { ContentSection, CardGrid, LinkCard } from "@/components/ui/ContentSecti
 import { SERVICES, serviceHref } from "@/data/services";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title: "Warranty Claim Expert Witness Services UK | Full Service List",
@@ -31,6 +32,7 @@ export default function ServicesPage() {
         ]}
       />
       <PageHero
+        photo={photoFor("/services")}
         title="Warranty Claim Expert Witness Services"
         subtitle="Full-service forensic accounting expert witness support for UK M&A disputes."
         breadcrumbs={[

@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { DISPUTE_HUB_LINKS } from "@/lib/seo/internalLinks";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title:
@@ -30,6 +31,7 @@ export default function DisputeTypesPage() {
         ])}
       />
       <PageHero
+        photo={photoFor("/dispute-types")}
         title="M&A Dispute Types"
         subtitle="The four main mechanisms for post-acquisition financial disputes in UK M&A transactions. Each requires specialised forensic accounting expert evidence."
         breadcrumbs={[

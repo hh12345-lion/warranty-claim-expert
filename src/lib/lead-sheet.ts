@@ -8,7 +8,7 @@ export type LeadFields = {
   formType?: string;
 };
 
-/** Row 1 on GOOGLE_SHEET_TAB_NAME — one shared tab; Form Type distinguishes rows. */
+/** Row 1 on GOOGLE_SHEET_TAB_NAME: one shared tab; Form Type distinguishes rows. */
 export const LEAD_SHEET_HEADERS = [
   "Timestamp",
   "Brand",
@@ -50,14 +50,14 @@ export function buildLeadSheetRow(lead: LeadFields): (string | null)[] {
 
 /**
  * Appends a lead row when Sheets env is set.
- * Throws on API errors — callers soft-fail so webhook stays primary.
+ * Throws on API errors: callers soft-fail so webhook stays primary.
  */
 export async function appendLeadToGoogleSheet(lead: LeadFields): Promise<void> {
   if (!isGoogleSheetsConfigured()) return;
   await appendRow(buildLeadSheetRow(lead));
 }
 
-/** Soft-fail Sheets append — logs errors, never throws. */
+/** Soft-fail Sheets append: logs errors, never throws. */
 export async function writeLeadToSheetSafely(
   lead: LeadFields
 ): Promise<boolean> {

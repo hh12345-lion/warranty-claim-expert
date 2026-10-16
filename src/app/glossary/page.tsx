@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { GLOSSARY_CONTEXTUAL_LINKS } from "@/lib/seo/internalLinks";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title: "M&A Dispute Glossary | Warranty Claim Terms UK",
@@ -25,6 +26,7 @@ export default function GlossaryPage() {
         ])}
       />
       <PageHero
+        photo={photoFor("/glossary")}
         title="M&A Dispute Glossary"
         subtitle="Definitions of key terms used in warranty claims, completion accounts disputes, earn-outs, and locked box litigation."
         breadcrumbs={[

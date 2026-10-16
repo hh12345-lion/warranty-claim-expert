@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { FAQ_CONTEXTUAL_LINKS } from "@/lib/seo/internalLinks";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title: "Warranty Claim Expert Witness FAQ UK | M&A Disputes",
@@ -28,6 +29,7 @@ export default function FAQPage() {
         ]}
       />
       <PageHero
+        photo={photoFor("/faq")}
         title="Frequently Asked Questions"
         subtitle="Answers to common questions about warranty claim expert witnesses and UK M&A disputes."
         breadcrumbs={[

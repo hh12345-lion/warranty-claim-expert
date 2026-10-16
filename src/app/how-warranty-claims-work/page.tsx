@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { PILLAR_DISPUTE_LINKS } from "@/lib/seo/internalLinks";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title:
@@ -42,6 +43,7 @@ export default function HowClaimsWorkPage() {
         ]}
       />
       <PageHero
+        photo={photoFor("/how-warranty-claims-work")}
         title="How Warranty and Indemnity Claims Work in UK M&A: The Complete Guide"
         breadcrumbs={[
           { label: "Home", href: "/" },

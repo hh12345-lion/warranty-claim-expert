@@ -7,7 +7,7 @@ export type LeadWebhookInput = {
   email: string;
   phone?: string;
   formType?: string;
-  /** Free-text enquiry body — always sent to n8n as `message`. */
+  /** Free-text enquiry body: always sent to n8n as `message`. */
   message?: string;
 };
 
@@ -20,7 +20,7 @@ export type LeadWebhookPayload = {
   message: string;
 };
 
-/** Hostname from NEXT_PUBLIC_SITE_URL — no protocol, no path, www stripped. */
+/** Hostname from NEXT_PUBLIC_SITE_URL: no protocol, no path, www stripped. */
 export function getSiteDomain(): string {
   try {
     const hostname = new URL(SITE_URL).hostname;

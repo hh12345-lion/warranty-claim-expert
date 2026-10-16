@@ -8,12 +8,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { getGuideRelatedLinks } from "@/lib/seo/internalLinks";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 type Props = { params: Promise<{ slug: string }> };
-
-export async function generateStaticParams() {
-  return GUIDES.map((g) => ({ slug: g.slug }));
-}
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
@@ -48,6 +45,7 @@ export default async function GuidePage({ params }: Props) {
         ]}
       />
       <PageHero
+        photo={photoFor(`/guides/${slug}`)}
         title={guide.h1}
         breadcrumbs={[
           { label: "Home", href: "/" },

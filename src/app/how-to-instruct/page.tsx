@@ -4,6 +4,7 @@ import { CTASection } from "@/components/layout/CTASection";
 import { ContentSection, Prose } from "@/components/ui/ContentSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title: "How to Instruct a Warranty Claim Expert Witness",
@@ -22,6 +23,7 @@ export default function HowToInstructPage() {
         ])}
       />
       <PageHero
+        photo={photoFor("/how-to-instruct")}
         title="How to Instruct a Warranty Claim Expert Witness"
         breadcrumbs={[
           { label: "Home", href: "/" },

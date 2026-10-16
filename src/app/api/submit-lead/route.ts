@@ -76,13 +76,13 @@ export async function POST(request: Request) {
       forwarded = true;
     } catch (error) {
       console.error(
-        "[submit-lead] webhook failed — continuing with Sheets fallback",
+        "[submit-lead] webhook failed, continuing with Sheets fallback",
         error
       );
     }
   } else {
     console.warn(
-      "[submit-lead] Lead_notification_url missing — continuing with Sheets fallback"
+      "[submit-lead] Lead_notification_url missing, continuing with Sheets fallback"
     );
   }
 

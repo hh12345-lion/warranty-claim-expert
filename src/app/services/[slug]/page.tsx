@@ -7,12 +7,9 @@ import { ContentSection, Prose, FAQList } from "@/components/ui/ContentSection";
 import { SERVICES, getService } from "@/data/services";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 type Props = { params: Promise<{ slug: string }> };
-
-export async function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
-}
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
@@ -43,6 +40,7 @@ export default async function ServicePage({ params }: Props) {
         ]}
       />
       <PageHero
+        photo={photoFor(`/services/${slug}`)}
         title={service.title}
         subtitle={service.description}
         breadcrumbs={[

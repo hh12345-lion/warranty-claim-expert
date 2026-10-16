@@ -9,6 +9,7 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title:
@@ -31,6 +32,7 @@ export default function WhatIsPage() {
         ])}
       />
       <PageHero
+        photo={photoFor("/what-is-a-warranty-claim-expert")}
         title="What Is a Warranty Claim Expert Witness?"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -142,7 +144,7 @@ export default function WhatIsPage() {
         </Prose>
         <InternalLinkSection
           links={[
-            { href: "/experts", label: "Our Expert Witnesses" },
+            { href: "/experts", label: "Expert Witness Profiles" },
             { href: "/qualifications", label: "Expert Qualifications" },
             { href: "/how-to-instruct", label: "How to Instruct" },
             { href: "/how-warranty-claims-work", label: "How Warranty Claims Work" },

@@ -7,7 +7,8 @@ export function organizationSchema() {
     name: SITE_NAME,
     url: SITE_URL,
     email: COMPANY_EMAIL,
-    logo: `${SITE_URL}/icon.svg`,
+    logo: `${SITE_URL}/brand/icon-512.png`,
+    image: `${SITE_URL}/brand/og.png`,
     description:
       "Warranty claim expert witness services for M&A disputes governed by English law, including completion accounts, earn-outs, and locked box claims.",
     areaServed: "Worldwide",
@@ -105,7 +106,7 @@ export function articleSchema(opts: {
       name: SITE_NAME,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
+        url: `${SITE_URL}/brand/icon-512.png`,
       },
     },
   };

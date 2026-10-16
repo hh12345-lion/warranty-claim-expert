@@ -5,6 +5,7 @@ import { ContentSection, Prose } from "@/components/ui/ContentSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title: "Warranty Claim Expert Witness Qualifications UK",
@@ -23,6 +24,7 @@ export default function QualificationsPage() {
         ])}
       />
       <PageHero
+        photo={photoFor("/qualifications")}
         title="Warranty Claim Expert Witness Qualifications"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -58,7 +60,7 @@ export default function QualificationsPage() {
         </Prose>
         <InternalLinkSection
           links={[
-            { href: "/experts", label: "Our Expert Witnesses" },
+            { href: "/experts", label: "Expert Witness Profiles" },
             { href: "/how-to-instruct", label: "How to Instruct an Expert" },
             { href: "/guides/inspired-education-crombie-2025", label: "Inspired Education v Crombie [2025]" },
             { href: "/contact", label: "Contact" },

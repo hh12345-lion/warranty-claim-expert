@@ -7,6 +7,7 @@ import { COMPANY_EMAIL } from "@/lib/site";
 import { UK_SERVICE_SCOPE_INTRO } from "@/lib/uk-scope";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title: "Instruct a Warranty Claim Expert Witness | Contact",
@@ -20,7 +21,6 @@ const TRUST_ITEMS = [
   "Completion accounts and earn-outs",
   "CPR Part 35 compliant",
   "W&I insurer and buyer-side",
-  "Response within one working day",
 ];
 
 export default function ContactPage() {
@@ -33,8 +33,9 @@ export default function ContactPage() {
         ])}
       />
       <PageHero
+        photo={photoFor("/contact")}
         title="Submit an enquiry"
-        subtitle="For M&A disputes governed by English law. We respond within one working day."
+        subtitle="For M&A disputes governed by English law. Tell us about the transaction, the claim and the timetable."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Contact" },
@@ -63,7 +64,7 @@ export default function ContactPage() {
               ))}
             </ul>
             <div className="mt-8 border-t border-border pt-6">
-              <span className="uk-scope-tag">English law practice</span>
+              <p className="font-ui text-xs font-semibold uppercase tracking-[0.14em] text-accent">English law practice</p>
               <p className="mt-3 text-sm leading-relaxed text-body">
                 {UK_SERVICE_SCOPE_INTRO}
               </p>

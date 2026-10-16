@@ -1,119 +1,101 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
 import type { NavDropdown as NavDropdownType } from "@/lib/navigation";
 
 type Props = {
   item: NavDropdownType;
+  pathname: string;
   mobile?: boolean;
-  onNavigate?: () => void;
 };
 
-export function NavDropdown({ item, mobile = false, onNavigate }: Props) {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const id = useId();
-  const menuId = `${id}-menu`;
+export function isWithin(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(href + "/");
+}
 
-  const isActive =
-    pathname === item.href ||
-    pathname.startsWith(item.href + "/") ||
-    item.children.some(
-      (c) => pathname === c.href || pathname.startsWith(c.href + "/")
-    );
+export function dropdownActive(item: NavDropdownType, pathname: string) {
+  return isWithin(pathname, item.href) || item.children.some((c) => isWithin(pathname, c.href));
+}
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+/** Desktop panels open on hover or focus through CSS; mobile groups fold with details. */
+export function NavDropdown({ item, pathname, mobile = false }: Props) {
+  const active = dropdownActive(item, pathname);
 
   if (mobile) {
     return (
-      <li>
-        <button
-          type="button"
-          className="flex min-h-[44px] w-full items-center justify-between px-3 text-sm font-medium text-body hover:bg-section-alt"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls={menuId}
+      <details className="fold border-b border-border" open={active}>
+        <summary
+          className={`flex min-h-[52px] items-center justify-between font-heading text-lg font-semibold ${
+            active ? "text-accent" : "text-primary"
+          }`}
         >
           {item.label}
-          <span
-            className={`text-accent transition ${open ? "rotate-180" : ""}`}
-            aria-hidden="true"
-          >
-            &#9660;
+          <span aria-hidden="true" className="fold-sign text-xl font-normal text-accent transition-transform">
+            +
           </span>
-        </button>
-        {open && (
-          <ul
-            id={menuId}
-            className="ml-3 mt-1 max-h-[50vh] space-y-1 overflow-y-auto border-l border-accent/40 pl-3"
-          >
-            {item.children.map((child) => (
+        </summary>
+        <ul className="pb-3">
+          {item.children.map((child) => {
+            const current = pathname === child.href;
+            return (
               <li key={child.href}>
                 <Link
                   href={child.href}
-                  onClick={onNavigate}
-                  className="flex min-h-[44px] items-center px-3 text-sm text-body hover:bg-section-alt"
+                  aria-current={current ? "page" : undefined}
+                  className={`flex min-h-[42px] items-center gap-3 px-1 ${current ? "font-semibold text-accent" : "text-body"}`}
                 >
+                  <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${current ? "bg-accent" : "bg-amber"}`} />
                   {child.label}
                 </Link>
               </li>
-            ))}
-          </ul>
-        )}
-      </li>
+            );
+          })}
+        </ul>
+      </details>
     );
   }
 
   return (
-    <div
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
+    <div className="nav-item relative">
       <Link
         href={item.href}
-        className={`inline-flex min-h-[44px] items-center gap-1 px-2.5 py-2 text-sm font-medium transition-colors lg:px-3 ${
-          isActive ? "text-accent" : "text-body hover:text-primary"
-        }`}
         aria-haspopup="true"
-        aria-expanded={open}
-        aria-controls={menuId}
+        aria-current={active ? "page" : undefined}
+        className={`relative inline-flex h-[4.5rem] items-center gap-1.5 px-3 text-[0.9rem] font-medium transition-colors ${
+          active ? "text-primary" : "text-slate hover:text-accent"
+        }`}
       >
         {item.label}
-        <span
-          className={`text-xs transition ${open ? "rotate-180" : ""}`}
-          aria-hidden="true"
-        >
-          &#9660;
-        </span>
+        <svg className="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2 4 L6 8 L10 4" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+        {active && (
+          <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-accent" />
+        )}
       </Link>
-
-      <div
-        id={menuId}
-        role="menu"
-        className={`absolute left-0 top-full z-50 min-w-[240px] max-w-[min(100vw-2rem,320px)] pt-2 transition-all duration-150 ${
-          open
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-1 opacity-0 pointer-events-none"
-        }`}
-      >
-        <div className="max-h-[70vh] overflow-y-auto border border-border bg-white py-2 card-shadow">
-          {item.children.map((child) => (
-            <Link
-              key={child.href}
-              href={child.href}
-              role="menuitem"
-              className={`block px-4 py-2.5 text-sm transition hover:bg-section-alt ${
-                pathname === child.href ? "font-medium text-accent" : "text-body"
-              }`}
-            >
-              {child.label}
-            </Link>
-          ))}
+      <div className="nav-panel absolute left-0 top-full z-50 w-[min(92vw,20rem)]">
+        <div className="overflow-hidden rounded-b-2xl border border-border bg-white shadow-[var(--shadow-lift)]">
+          <div className="flex items-center justify-between bg-primary px-5 py-3">
+            <p className="font-heading text-sm font-semibold text-white">{item.label}</p>
+            <span aria-hidden="true" className="lock-tab h-4 w-4" />
+          </div>
+          <ul className="max-h-[min(62vh,26rem)] overflow-y-auto py-2">
+            {item.children.map((child) => {
+              const current = pathname === child.href;
+              return (
+                <li key={child.href}>
+                  <Link
+                    href={child.href}
+                    aria-current={current ? "page" : undefined}
+                    className={`flex items-center gap-3 px-5 py-2.5 text-[0.95rem] ${
+                      current ? "bg-section-alt font-semibold text-primary" : "text-body hover:bg-section-alt hover:text-primary"
+                    }`}
+                  >
+                    <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${current ? "bg-accent" : "bg-amber"}`} />
+                    {child.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </div>

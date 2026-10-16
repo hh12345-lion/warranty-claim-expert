@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { getDisputePageLinks } from "@/lib/seo/internalLinks";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 const FAQS = [
   {
@@ -45,6 +46,7 @@ export default function EarnOutDisputesPage() {
         ]}
       />
       <PageHero
+        photo={photoFor("/dispute-types/earn-out-disputes")}
         title="Earn-Out Disputes: Expert Witness UK"
         breadcrumbs={[
           { label: "Home", href: "/" },

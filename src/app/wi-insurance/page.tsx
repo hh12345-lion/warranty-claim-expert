@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { WI_INSURANCE_LINKS } from "@/lib/seo/internalLinks";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 const FAQS = [
   {
@@ -46,6 +47,7 @@ export default function WIInsurancePage() {
         ]}
       />
       <PageHero
+        photo={photoFor("/wi-insurance")}
         title="Warranty & Indemnity Insurance and Expert Evidence UK"
         breadcrumbs={[
           { label: "Home", href: "/" },

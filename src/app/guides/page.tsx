@@ -9,6 +9,7 @@ import {
 import { GUIDES } from "@/data/guides";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title: "M&A Dispute Guides | Warranty Claim Expert Evidence UK",
@@ -27,6 +28,7 @@ export default function GuidesPage() {
         ])}
       />
       <PageHero
+        photo={photoFor("/guides")}
         title="M&A Dispute Guides"
         subtitle="In-depth guides for solicitors and corporate counsel on forensic accounting expert evidence in post-acquisition disputes."
         breadcrumbs={[

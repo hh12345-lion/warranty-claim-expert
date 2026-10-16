@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PageHero } from "@/components/layout/PageHero";
+import { photoFor } from "@/lib/page-photos";
 import { createMetadata } from "@/lib/metadata";
 import { CTASection } from "@/components/layout/CTASection";
 import { ContentSection } from "@/components/ui/ContentSection";
@@ -7,7 +9,7 @@ import { COMPANY_EMAIL } from "@/lib/site";
 export const metadata = createMetadata({
   title: "Thank You | Warranty Claim Expert",
   description:
-    "Your enquiry has been received. We will respond within one working day.",
+    "Your enquiry has been received. We will be in touch about the next steps.",
   path: "/thank-you",
   noindex: true,
   nofollow: true,
@@ -20,7 +22,7 @@ const NEXT_STEPS = [
       "A member of our team reviews the dispute details and urgency you provided.",
   },
   {
-    title: "We respond within one working day",
+    title: "We reply with next steps",
     description:
       "You will receive a response by email with next steps for instructing expert evidence.",
   },
@@ -34,23 +36,12 @@ const NEXT_STEPS = [
 export default function ThankYouPage() {
   return (
     <>
-      <section className="hero-editorial py-14 md:py-20">
-        <div className="page-wrap text-center">
-          <div
-            className="mx-auto flex h-14 w-14 items-center justify-center bg-accent text-xl text-white"
-            aria-hidden="true"
-          >
-            &#10003;
-          </div>
-          <h1 className="mt-6 font-heading text-3xl font-bold text-heading sm:text-4xl">
-            Thank you for your enquiry
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-body md:text-lg">
-            Your instruction request has been received. We will respond within
-            one working day.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        photo={photoFor("/thank-you")}
+        title="Thank you for your enquiry"
+        subtitle="Your instruction request has been received. We will be in touch about the next steps."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Enquiry received" }]}
+      />
 
       <ContentSection>
         <div className="mx-auto max-w-2xl">

@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { getDisputePageLinks } from "@/lib/seo/internalLinks";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 const FAQS = [
   {
@@ -44,6 +45,7 @@ export default function LockedBoxDisputesPage() {
         ]}
       />
       <PageHero
+        photo={photoFor("/dispute-types/locked-box-disputes")}
         title="Locked Box Disputes: Expert Witness UK"
         breadcrumbs={[
           { label: "Home", href: "/" },

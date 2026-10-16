@@ -2,164 +2,114 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
-import { NavDropdown } from "./NavDropdown";
+import { NavDropdown, isWithin } from "./NavDropdown";
+import { Logo } from "@/components/brand/Brand";
 import { NAV_DROPDOWNS, NAV_STANDALONE_LINKS } from "@/lib/navigation";
-import { COMPANY_EMAIL } from "@/lib/site";
 
+/** Client only for usePathname, so the current page is marked. Menus open with CSS. */
 export function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+  const pathname = usePathname() || "/";
+  const contactActive = isWithin(pathname, "/contact");
 
   return (
-    <header className="sticky top-0 z-50">
-      <div className="border-b border-accent/30 bg-primary text-white">
-        <div className="page-wrap flex flex-col gap-1 py-2 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-label text-white/75">
-            Forensic accountants for M&amp;A warranty disputes
-          </p>
-          <a
-            href={`mailto:${COMPANY_EMAIL}`}
-            className="font-medium text-white/90 transition hover:text-white"
-          >
-            {COMPANY_EMAIL}
-          </a>
-        </div>
-      </div>
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur">
+      {/* Keyed on the path so the mobile menu closes after each navigation. */}
+      <input key={pathname} id="mobile-nav-toggle" type="checkbox" className="peer sr-only" aria-label="Toggle menu" />
 
-      <div className="border-b border-border bg-surface">
-        <div className="page-wrap flex items-center justify-between gap-4 py-3 lg:py-4">
-          <Link
-            href="/"
-            className="group flex min-w-0 items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-            aria-label="Warranty Claim Expert home"
-          >
-            <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center bg-primary font-heading text-sm font-bold text-accent"
-              aria-hidden="true"
-            >
-              WC
-            </span>
-            <span className="min-w-0 leading-tight">
-              <span className="block font-heading text-base text-primary sm:text-lg">
-                Warranty Claim
-              </span>
-              <span className="font-label text-primary/60">Expert witness referrals</span>
-            </span>
-          </Link>
+      <div className="header-bar page-wrap flex items-center justify-between gap-4">
+        <Link
+          href="/"
+          aria-label="Warranty Claim Expert, home"
+          aria-current={pathname === "/" ? "page" : undefined}
+          className="flex min-h-[4rem] min-w-0 shrink items-center lg:min-h-[4.5rem]"
+        >
+          <Logo className="h-10 w-auto sm:h-11 lg:h-12" />
+        </Link>
 
-          <nav
-            className="hidden items-center gap-1 xl:flex"
-            aria-label="Main navigation"
-          >
-            {NAV_DROPDOWNS.map((item) => (
-              <NavDropdown key={item.label} item={item} />
-            ))}
-            {NAV_STANDALONE_LINKS.map((link) => (
+        <nav className="hidden items-center xl:flex" aria-label="Main navigation">
+          {NAV_DROPDOWNS.map((item) => (
+            <NavDropdown key={item.label} item={item} pathname={pathname} />
+          ))}
+          {NAV_STANDALONE_LINKS.map((link) => {
+            const active = isWithin(pathname, link.href);
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`inline-flex min-h-[44px] items-center px-2.5 py-2 text-sm transition-colors lg:px-3 ${
-                  pathname === link.href ||
-                  pathname.startsWith(link.href + "/")
-                    ? "font-semibold text-accent"
-                    : "text-body hover:text-primary"
+                aria-current={active ? "page" : undefined}
+                className={`relative inline-flex h-[4.5rem] items-center px-3 text-[0.9rem] font-medium transition-colors ${
+                  active ? "text-primary" : "text-slate hover:text-accent"
+                }`}
+              >
+                {link.label}
+                {active && <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-accent" />}
+              </Link>
+            );
+          })}
+          <Link
+            href="/contact"
+            aria-current={contactActive ? "page" : undefined}
+            className="ml-4 inline-flex min-h-[46px] items-center gap-2 rounded-t-full rounded-b-md bg-primary px-6 text-sm font-semibold text-white transition hover:bg-accent"
+          >
+            Submit enquiry
+          </Link>
+        </nav>
+
+        <label
+          htmlFor="mobile-nav-toggle"
+          className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-t-full rounded-b-md bg-primary text-white xl:hidden"
+        >
+          <span className="sr-only">Menu</span>
+          <svg className="icon-open h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path strokeLinecap="round" strokeWidth={2} d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          <svg className="icon-close hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path strokeLinecap="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </label>
+      </div>
+
+      <nav
+        className="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border bg-white peer-checked:block xl:hidden"
+        aria-label="Mobile navigation"
+      >
+        <div className="page-wrap py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <Link
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={`flex min-h-[52px] items-center border-b border-border font-heading text-lg font-semibold ${
+              pathname === "/" ? "text-accent" : "text-primary"
+            }`}
+          >
+            Home
+          </Link>
+          {NAV_DROPDOWNS.map((item) => (
+            <NavDropdown key={item.label} item={item} pathname={pathname} mobile />
+          ))}
+          {NAV_STANDALONE_LINKS.map((link) => {
+            const active = isWithin(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-[52px] items-center border-b border-border font-heading text-lg font-semibold ${
+                  active ? "text-accent" : "text-primary"
                 }`}
               >
                 {link.label}
               </Link>
-            ))}
-            <Link
-              href="/contact"
-              className="ml-2 inline-flex min-h-[44px] items-center bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:bg-accent-hover"
-            >
-              Submit enquiry
-            </Link>
-          </nav>
-
-          <button
-            type="button"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-border bg-white text-primary xl:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            );
+          })}
+          <Link
+            href="/contact"
+            aria-current={contactActive ? "page" : undefined}
+            className="mt-5 flex min-h-[48px] items-center justify-center rounded-t-full rounded-b-md bg-primary px-5 font-semibold text-white"
           >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              {menuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
-          </button>
+            Submit enquiry
+          </Link>
         </div>
-      </div>
-
-      {menuOpen && (
-        <nav
-          id="mobile-menu"
-          className="max-h-[calc(100dvh-7rem)] overflow-y-auto border-b border-border bg-surface px-4 py-4 animate-slide-down xl:hidden"
-          aria-label="Mobile navigation"
-        >
-          <span className="uk-scope-tag mb-4">M&amp;A warranty disputes</span>
-          <ul className="space-y-1">
-            {NAV_DROPDOWNS.map((item) => (
-              <NavDropdown
-                key={item.label}
-                item={item}
-                mobile
-                onNavigate={() => setMenuOpen(false)}
-              />
-            ))}
-            {NAV_STANDALONE_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="flex min-h-[44px] items-center border-l-2 border-transparent px-3 text-sm font-medium text-body transition hover:border-accent hover:bg-section-alt"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li className="pt-3">
-              <Link
-                href="/contact"
-                className="flex min-h-[44px] items-center justify-center bg-accent px-5 text-sm font-semibold text-white"
-              >
-                Submit enquiry
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      )}
+      </nav>
     </header>
   );
 }

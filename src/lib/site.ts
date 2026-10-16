@@ -1,7 +1,7 @@
 /** Live canonical host (apex). */
 const PRODUCTION_SITE_URL = "https://warrantyclaimexpert.com";
 
-/** Public origin for sitemap/canonicals — never localhost or Netlify preview. */
+/** Public origin for sitemap/canonicals: never localhost or Netlify preview. */
 export function getPublicSiteUrl(): string {
   const fallback = PRODUCTION_SITE_URL;
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -28,7 +28,7 @@ export const SITE_NAME = "Warranty Claim Expert";
 
 export const COMPANY_EMAIL = "cases@warrantyclaimexpert.com";
 
-/** Soft geo — avoid stacking marketplace country names in chrome. */
+/** Soft geo: avoid stacking marketplace country names in chrome. */
 export const SITE_REGION = "Worldwide";
 export const SITE_JURISDICTION = "English law M&A practice";
 

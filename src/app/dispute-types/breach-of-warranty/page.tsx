@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
 import { getDisputePageLinks } from "@/lib/seo/internalLinks";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 const FAQS = [
   {
@@ -46,6 +47,7 @@ export default function BreachOfWarrantyPage() {
         ]}
       />
       <PageHero
+        photo={photoFor("/dispute-types/breach-of-warranty")}
         title="Breach of Warranty Claims: Expert Witness UK"
         breadcrumbs={[
           { label: "Home", href: "/" },

@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+import { assignedPhoto } from "@/lib/page-photos";
+import type { Photo } from "@/lib/photos";
 import { type ReactNode } from "react";
 
 type ContentSectionProps = {
@@ -39,15 +42,15 @@ export function FAQList({
       {faqs.map((faq, i) => (
         <details
           key={i}
-          className="group border border-border bg-white card-shadow"
+          className="fold group rounded-t-2xl border border-border bg-white card-shadow"
         >
           <summary className="flex min-h-[44px] cursor-pointer items-center justify-between px-5 py-4 text-left font-semibold text-heading marker:content-none [&::-webkit-details-marker]:hidden">
             {faq.question}
             <span
-              className="ml-4 shrink-0 text-accent transition group-open:rotate-180"
+              className="fold-sign ml-4 shrink-0 text-xl font-normal text-accent transition-transform"
               aria-hidden="true"
             >
-              &#9660;
+              +
             </span>
           </summary>
           <div className="border-t border-border px-5 py-4 text-body">
@@ -124,25 +127,41 @@ export function LinkCard({
   href,
   title,
   description,
+  photo,
 }: {
   href: string;
   title: string;
   description: string;
+  photo?: Photo;
 }) {
+  const image = photo ?? assignedPhoto(href);
   return (
     <Link
       href={href}
-      className="group flex flex-col border border-border border-l-[3px] border-l-accent bg-white p-6 card-shadow transition hover:border-l-accent-hover hover:shadow-[var(--shadow-lift)]"
+      className="group flex flex-col overflow-hidden rounded-t-[1.75rem] border border-border bg-white card-shadow transition hover:shadow-[var(--shadow-lift)]"
     >
-      <h3 className="font-heading text-lg font-semibold text-heading group-hover:text-accent">
-        {title}
-      </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-body">
-        {description}
-      </p>
-      <span className="mt-4 text-sm font-medium text-accent">
-        Read more &rarr;
-      </span>
+      {image && (
+        <div className="relative aspect-[16/10] overflow-hidden bg-cream">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+          <span aria-hidden="true" className="lock-tab absolute bottom-0 right-0 h-7 w-7" />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="font-heading text-lg font-semibold leading-snug text-heading group-hover:text-accent">{title}</h3>
+        <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-body">{description}</p>
+        <span className="font-ui mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent">
+          Read more
+          <svg className="h-3 w-3 -rotate-90" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4 L6 8 L10 4" stroke="currentColor" strokeWidth="1.8" />
+          </svg>
+        </span>
+      </div>
     </Link>
   );
 }

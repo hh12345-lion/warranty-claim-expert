@@ -1,12 +1,12 @@
 export type InternalLink = { href: string; label: string };
 
-/** Per SEO architecture section 6 — internal linking matrix */
+/** Per SEO architecture section 6: internal linking matrix */
 export const HOMEPAGE_HUB_LINKS: InternalLink[] = [
   { href: "/how-warranty-claims-work", label: "How Warranty Claims Work" },
   { href: "/dispute-types", label: "M&A Dispute Types" },
   { href: "/wi-insurance", label: "W&I Insurance and Expert Evidence" },
   { href: "/what-is-a-warranty-claim-expert", label: "What Is a Warranty Claim Expert Witness?" },
-  { href: "/experts", label: "Our Expert Witnesses" },
+  { href: "/experts", label: "Expert Witness Profiles" },
   { href: "/qualifications", label: "Expert Qualifications" },
   { href: "/contact", label: "Instruct an Expert" },
 ];

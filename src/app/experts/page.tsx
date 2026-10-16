@@ -4,14 +4,15 @@ import { PageHero } from "@/components/layout/PageHero";
 import { CTASection } from "@/components/layout/CTASection";
 import { ContentSection } from "@/components/ui/ContentSection";
 import { InternalLinkSection } from "@/components/seo/InternalLinkSection";
-import { EXPERTS } from "@/data/experts";
+import { EXPERT_PROFILES } from "@/data/experts";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbSchema, personSchema } from "@/lib/schema";
+import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
-  title: "Warranty Claim Expert Witnesses UK | Forensic Accountants",
+  title: "Warranty Claim Expert Witness Profiles UK | Forensic Accountants",
   description:
-    "Meet our ICAEW Forensic Accredited warranty claim expert witnesses. M&A dispute specialists for breach of warranty, completion accounts, earn-outs, and locked box claims.",
+    "The forensic accounting and valuation disciplines we match to M&A warranty claims: warranty loss, completion accounts, earn-outs, locked box leakage, valuation and W&I insurance.",
   path: "/experts",
 });
 
@@ -22,46 +23,32 @@ export default function ExpertsPage() {
         data={[
           breadcrumbSchema([
             { name: "Home", href: "/" },
-            { name: "Our Experts", href: "/experts" },
+            { name: "Expert Profiles", href: "/experts" },
           ]),
-          ...EXPERTS.map((e) => personSchema(e)),
         ]}
       />
       <PageHero
+        photo={photoFor("/experts")}
         title="Warranty Claim Expert Witnesses UK"
-        subtitle="ICAEW Forensic Accredited forensic accountants providing independent expert evidence in UK M&A warranty claims and post-acquisition disputes."
+        subtitle="The forensic accounting and valuation disciplines we match to UK M&A warranty claims and post-acquisition disputes."
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Our Experts" },
+          { label: "Expert Profiles" },
         ]}
       />
       <ContentSection>
-        <p className="mb-8 max-w-3xl text-body">
-          Our warranty claim expert witnesses combine M&A transaction experience
-          with CPR Part 35 compliant reporting. Each expert has acted in High
-          Court commercial and Chancery proceedings involving breach of warranty,
-          completion accounts, earn-out, and W&I insurance claims.
+        <p className="mb-10 max-w-3xl text-lg text-body">
+          Each enquiry is matched to an expert whose discipline fits the mechanism in dispute. The profiles below
+          describe the kinds of expert we work with; the individual expert, their CV and their conflict position are
+          confirmed with you before instruction.
         </p>
-        <div className="grid gap-8 md:grid-cols-3">
-          {EXPERTS.map((expert) => (
-            <div
-              key={expert.name}
-              className="rounded-[var(--radius-card)] border border-border bg-white p-6 card-shadow"
-            >
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-xl font-bold text-primary">
-                {expert.name
-                  .split(" ")
-                  .map((n) => n[0])
-                  .join("")
-                  .slice(0, 2)}
-              </div>
-              <h2 className="text-lg font-bold text-heading">{expert.name}</h2>
-              <p className="text-sm font-medium text-accent">
-                {expert.jobTitle}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-body">
-                {expert.description}
-              </p>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {EXPERT_PROFILES.map((profile) => (
+            <div key={profile.title} className="flex flex-col rounded-t-[1.75rem] border border-border bg-white p-7 card-shadow">
+              <span aria-hidden="true" className="lock-tab mb-5 block h-8 w-8" />
+              <p className="font-ui text-xs font-semibold uppercase tracking-[0.14em] text-accent">{profile.focus}</p>
+              <h2 className="font-heading mt-2 text-xl font-semibold text-heading">{profile.title}</h2>
+              <p className="mt-3 leading-relaxed text-body">{profile.description}</p>
             </div>
           ))}
         </div>

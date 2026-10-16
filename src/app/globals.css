@@ -1,23 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #252b33;
-  --color-primary-soft: #343c46;
-  --color-accent: #b85c38;
-  --color-accent-hover: #9a4d2f;
-  --color-highlight: #466578;
-  --color-section-alt: #e8ebef;
-  --color-surface: #fafaf8;
-  --color-border: #c8cdd4;
-  --color-heading: #1e2429;
-  --color-body: #3f454c;
-  --color-muted: #6b7280;
-  --font-heading: var(--font-libre-baskerville), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --color-primary: #1a243d;
+  --color-primary-soft: #26324f;
+  --color-accent: #a24617;
+  --color-accent-hover: #873a12;
+  --color-highlight: #ce8a39;
+  --color-amber: #ce8a39;
+  --color-olive: #3c3f20;
+  --color-cream: #ffeac5;
+  --color-slate: #485064;
+  --color-section-alt: #fbf3e4;
+  --color-surface: #fffdf8;
+  --color-border: #e3d8c4;
+  --color-heading: #1a243d;
+  --color-body: #3a4154;
+  --color-muted: #6b6f7c;
+  --font-heading: var(--font-sora), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: Optima, "Optima Nova", var(--font-belleza), Candara, "Segoe UI", sans-serif;
+  --font-ui: var(--font-sora), "Helvetica Neue", Arial, sans-serif;
   --radius-card: 0;
   --radius-sm: 0;
-  --shadow-card: 0 1px 0 rgba(37, 43, 51, 0.06);
-  --shadow-lift: 0 16px 40px rgba(37, 43, 51, 0.1);
+  --shadow-card: 0 1px 0 rgba(26, 36, 61, 0.06);
+  --shadow-lift: 0 18px 44px rgba(26, 36, 61, 0.14);
 }
 
 html {
@@ -39,40 +44,104 @@ footer {
   min-width: 0;
 }
 
-img,
-video,
-svg {
-  max-width: 100%;
-  height: auto;
+@layer base {
+  img,
+  video,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 .font-heading {
   font-family: var(--font-heading);
+  letter-spacing: -0.015em;
+}
+
+/* Interface text (navigation, buttons, labels, forms) uses Sora; running text stays in the body face. */
+nav,
+button,
+input,
+select,
+textarea,
+label,
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+/* Photo frames drawn from the padlock monogram: an arched shackle top, and a shield base for cards. */
+.arch-frame {
+  border-top-left-radius: 50% 34%;
+  border-top-right-radius: 50% 34%;
+}
+
+.shield-frame {
+  border-bottom-left-radius: 50% 22%;
+  border-bottom-right-radius: 50% 22%;
+}
+
+/* The rust tab of the monogram, a square with one rounded corner. */
+.lock-tab {
+  background: var(--color-accent);
+  border-bottom-left-radius: 38%;
+}
+
+/* Desktop dropdowns open on hover or keyboard focus without client script. */
+.nav-item .nav-panel {
+  display: none;
+}
+
+.nav-item:hover .nav-panel,
+.nav-item:focus-within .nav-panel {
+  display: block;
+}
+
+details.fold > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.fold[open] .fold-sign {
+  transform: rotate(45deg);
+}
+
+#mobile-nav-toggle:checked ~ .header-bar .icon-open {
+  display: none;
+}
+
+#mobile-nav-toggle:checked ~ .header-bar .icon-close {
+  display: block;
 }
 
 .font-label {
-  font-family: var(--font-sans);
+  font-family: var(--font-ui);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.page-wrap {
-  margin-inline: auto;
-  max-width: 70rem;
-  padding-inline: 1rem;
-}
-
-@media (min-width: 640px) {
+@layer components {
   .page-wrap {
-    padding-inline: 1.5rem;
+    margin-inline: auto;
+    max-width: 70rem;
+    padding-inline: 1rem;
   }
-}
 
-@media (min-width: 1024px) {
-  .page-wrap {
-    padding-inline: 2rem;
+  @media (min-width: 640px) {
+    .page-wrap {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-wrap {
+      padding-inline: 2rem;
+    }
   }
 }
 

@@ -9,6 +9,7 @@ import {
 import { CASE_TYPES } from "@/data/case-types";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title: "Case Types in Warranty & M&A Disputes UK | Expert Witness",
@@ -27,6 +28,7 @@ export default function CaseTypesPage() {
         ])}
       />
       <PageHero
+        photo={photoFor("/case-types")}
         title="Case Types in Warranty & M&A Disputes UK"
         subtitle="Specific case types within M&A disputes, each requiring tailored forensic accounting expert evidence."
         breadcrumbs={[

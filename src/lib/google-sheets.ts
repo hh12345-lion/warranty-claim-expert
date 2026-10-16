@@ -52,7 +52,7 @@ function appendRangeForTab(sheetName: string): string {
   return `'${name.replace(/'/g, "''")}'!A:A`;
 }
 
-/** Normalise PEM from env — literal \\n, quotes, one-line paste. */
+/** Normalise PEM from env: literal \\n, quotes, one-line paste. */
 export function normalizePrivateKey(raw?: string): string | undefined {
   const trimmed = trimEnvQuotes(raw);
   if (!trimmed) return undefined;

@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/ContentSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
   title: "Warranty Claim Expert Witness Fees UK | Indicative Rates",
@@ -27,6 +28,7 @@ export default function FeesPage() {
         ])}
       />
       <PageHero
+        photo={photoFor("/fees")}
         title="Warranty Claim Expert Witness Fees UK"
         subtitle="Indicative rates for forensic accountant expert witness services in UK M&A warranty claims, completion accounts disputes, and earn-out litigation."
         breadcrumbs={[

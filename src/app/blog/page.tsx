@@ -7,9 +7,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getAllBlogPosts } from "@/lib/blog";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 export const metadata = createMetadata({
-  title: "Blog — Warranty Claim Expert Witness Insights",
+  title: "Blog: Warranty Claim Expert Witness Insights",
   description:
     "Articles on financial evidence in M&A warranty disputes, forensic accounting methodology, and instructing warranty claim experts.",
   path: "/blog",
@@ -47,6 +48,7 @@ export default function BlogIndexPage() {
         ]}
       />
       <PageHero
+        photo={photoFor("/blog")}
         title="Warranty Claim Expert Blog"
         subtitle="Practitioner-facing articles on financial evidence in warranty disputes, forensic accounting analysis, and instructing expert witnesses."
         breadcrumbs={[
@@ -110,7 +112,7 @@ export default function BlogIndexPage() {
                       href={`/blog/${post.slug}`}
                       className="text-sm font-semibold text-accent hover:underline"
                     >
-                      Read article →
+                      Read article
                     </Link>
                   </p>
                 </div>

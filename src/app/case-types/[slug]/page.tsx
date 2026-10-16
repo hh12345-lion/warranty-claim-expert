@@ -7,12 +7,9 @@ import { ContentSection, Prose, FAQList } from "@/components/ui/ContentSection";
 import { CASE_TYPES, getCaseType } from "@/data/case-types";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { photoFor } from "@/lib/page-photos";
 
 type Props = { params: Promise<{ slug: string }> };
-
-export async function generateStaticParams() {
-  return CASE_TYPES.map((c) => ({ slug: c.slug }));
-}
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
@@ -43,6 +40,7 @@ export default async function CaseTypePage({ params }: Props) {
         ]}
       />
       <PageHero
+        photo={photoFor(`/case-types/${slug}`)}
         title={caseType.h1}
         breadcrumbs={[
           { label: "Home", href: "/" },
