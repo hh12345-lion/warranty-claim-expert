@@ -1,3 +1,19 @@
+import { warrantyVsIndemnity } from "./guide-content/warranty-vs-indemnity";
+import { disclosureLetter } from "./guide-content/disclosure-letter";
+import { completionAccountsGuide } from "./guide-content/completion-accounts";
+import { lockedBoxGuide } from "./guide-content/locked-box";
+import { wiInsuranceGuide } from "./guide-content/wi-insurance";
+
+/**
+ * A paragraph (may contain [label](/path) links and **bold**) or a richer block.
+ */
+export type GuideBlock =
+  | string
+  | { h3: string }
+  | { ul: string[] }
+  | { ol: string[] }
+  | { table: { head: string[]; rows: string[][] } };
+
 export type Guide = {
   slug: string;
   title: string;
@@ -5,10 +21,17 @@ export type Guide = {
   description: string;
   metaTitle: string;
   metaDescription: string;
-  sections: { heading: string; content: string[] }[];
+  /** Short introduction shown under the title. */
+  intro?: string;
+  sections: { heading: string; content: GuideBlock[] }[];
+  faqs?: { question: string; answer: string }[];
+  /** YYYY-MM-DD, for Article structured data. */
+  published?: string;
 };
 
 export const GUIDES: Guide[] = [
+  warrantyVsIndemnity,
+  disclosureLetter,
   {
     slug: "inspired-education-crombie-2025",
     title: "Inspired Education v Crombie [2025]",
@@ -57,47 +80,49 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
-  {
-    slug: "completion-accounts-guide",
-    title: "Completion Accounts Guide",
-    h1: "Completion Accounts Disputes: Expert Evidence Guide for M&A Lawyers",
-    description:
-      "Comprehensive guide to completion accounts disputes and expert evidence requirements.",
-    metaTitle:
-      "Completion Accounts Disputes Guide | Expert Evidence for M&A Lawyers",
-    metaDescription:
-      "Guide to completion accounts disputes in UK M&A. Agreed accounting basis, disputed items, ICAEW expert determination, and forensic accounting evidence.",
-    sections: [
-      {
-        heading: "The Completion Accounts Mechanism",
-        content: [
-          "In a completion accounts deal, the purchase price is adjusted after completion based on the actual financial position at the completion date. The SPA specifies a target (typically for working capital, net debt, or net assets) and the price is adjusted pound-for-pound for any difference.",
-          "The mechanism requires preparation of completion accounts by one party (usually the buyer), review by the other party, and agreement within a specified period. If the parties cannot agree, the SPA typically provides for expert determination.",
-        ],
-      },
-      {
-        heading: "The Agreed Accounting Basis",
-        content: [
-          'The agreed accounting basis is the accounting framework specified in the SPA. It is typically defined as "in accordance with the accounting policies of the target company as applied in the reference accounts." This is not the same as general GAAP compliance.',
-          "The expert must assess whether each disputed item was prepared consistently with the specific policies applied in the reference accounts, not simply whether the treatment complies with IFRS or UK GAAP in the abstract.",
-        ],
-      },
-      {
-        heading: "Common Disputed Items",
-        content: [
-          "Working capital disputes focus on the definition of current assets and liabilities and whether normalisation adjustments are appropriate. Revenue recognition disputes arise where revenue was recorded in the wrong period. Provisioning disputes concern whether provisions were adequate and consistently applied.",
-          "IFRS 16 lease capitalisation, deferred revenue calculations, and net debt definitions (what counts as debt versus cash) are frequent sources of disagreement in completion accounts disputes.",
-        ],
-      },
-      {
-        heading: "ICAEW Expert Determination Process",
-        content: [
-          "When parties cannot agree on completion accounts, the ICAEW (or another appointing body specified in the SPA) appoints an independent accountant as expert determiner. Each party submits written representations addressing the disputed items.",
-          "The forensic accountant prepares the party's submissions, analyses the opposing position, and provides analytical support throughout the determination process. The determiner's decision is binding on both parties.",
-        ],
-      },
-    ],
-  },
+  // Rewritten on 2026-12-17 to target the searches people make (see guide-content/). Previous version:
+  // {
+  //   slug: "completion-accounts-guide",
+  //   title: "Completion Accounts Guide",
+  //   h1: "Completion Accounts Disputes: Expert Evidence Guide for M&A Lawyers",
+  //   description:
+  //     "Comprehensive guide to completion accounts disputes and expert evidence requirements.",
+  //   metaTitle:
+  //     "Completion Accounts Disputes Guide | Expert Evidence for M&A Lawyers",
+  //   metaDescription:
+  //     "Guide to completion accounts disputes in UK M&A. Agreed accounting basis, disputed items, ICAEW expert determination, and forensic accounting evidence.",
+  //   sections: [
+  //     {
+  //       heading: "The Completion Accounts Mechanism",
+  //       content: [
+  //         "In a completion accounts deal, the purchase price is adjusted after completion based on the actual financial position at the completion date. The SPA specifies a target (typically for working capital, net debt, or net assets) and the price is adjusted pound-for-pound for any difference.",
+  //         "The mechanism requires preparation of completion accounts by one party (usually the buyer), review by the other party, and agreement within a specified period. If the parties cannot agree, the SPA typically provides for expert determination.",
+  //       ],
+  //     },
+  //     {
+  //       heading: "The Agreed Accounting Basis",
+  //       content: [
+  //         'The agreed accounting basis is the accounting framework specified in the SPA. It is typically defined as "in accordance with the accounting policies of the target company as applied in the reference accounts." This is not the same as general GAAP compliance.',
+  //         "The expert must assess whether each disputed item was prepared consistently with the specific policies applied in the reference accounts, not simply whether the treatment complies with IFRS or UK GAAP in the abstract.",
+  //       ],
+  //     },
+  //     {
+  //       heading: "Common Disputed Items",
+  //       content: [
+  //         "Working capital disputes focus on the definition of current assets and liabilities and whether normalisation adjustments are appropriate. Revenue recognition disputes arise where revenue was recorded in the wrong period. Provisioning disputes concern whether provisions were adequate and consistently applied.",
+  //         "IFRS 16 lease capitalisation, deferred revenue calculations, and net debt definitions (what counts as debt versus cash) are frequent sources of disagreement in completion accounts disputes.",
+  //       ],
+  //     },
+  //     {
+  //       heading: "ICAEW Expert Determination Process",
+  //       content: [
+  //         "When parties cannot agree on completion accounts, the ICAEW (or another appointing body specified in the SPA) appoints an independent accountant as expert determiner. Each party submits written representations addressing the disputed items.",
+  //         "The forensic accountant prepares the party's submissions, analyses the opposing position, and provides analytical support throughout the determination process. The determiner's decision is binding on both parties.",
+  //       ],
+  //     },
+  //   ],
+  // },
+  completionAccountsGuide,
   {
     slug: "earn-out-dispute-guide",
     title: "Earn-Out Dispute Guide",
@@ -138,72 +163,76 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
-  {
-    slug: "locked-box-leakage-guide",
-    title: "Locked Box Leakage Guide",
-    h1: "Locked Box Leakage: Identifying and Quantifying Permitted and Non-Permitted Value",
-    description:
-      "Guide to locked box leakage analysis and expert evidence.",
-    metaTitle: "Locked Box Leakage Guide | Expert Evidence UK",
-    metaDescription:
-      "Guide to locked box leakage in UK M&A. Leakage definition, permitted leakage, investigation methodology, and expert evidence requirements.",
-    sections: [
-      {
-        heading: "Locked Box Mechanics",
-        content: [
-          "In a locked box deal, the purchase price is fixed by reference to a historical balance sheet (the locked box date). The seller receives a daily accrual (interest on the locked box price) between the locked box date and completion.",
-          "In exchange, the seller warrants that no leakage has occurred after the locked box date. The buyer takes the economic risk of the business from the locked box date, not from completion.",
-        ],
-      },
-      {
-        heading: "Leakage Definition",
-        content: [
-          "Leakage is value extracted from the target by the seller or related parties between the locked box date and completion, contrary to the leakage provisions in the SPA. The SPA defines both leakage (prohibited) and permitted leakage (allowed).",
-          "Typical leakage includes dividends, management fees to the seller, bonuses above ordinary course levels, asset transfers to related parties, and any payment not in the ordinary course of business.",
-        ],
-      },
-      {
-        heading: "Investigation Methodology",
-        content: [
-          "The expert reviews bank statements, management accounts, board minutes, and payment records for the locked box period. Every payment and transfer involving the seller or related parties is identified and tested against the SPA leakage definition.",
-          "The expert distinguishes permitted leakage (expressly allowed under the SPA) from non-permitted leakage and quantifies the total recoverable amount.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "wi-insurance-warranty-claims",
-    title: "W&I Insurance and Warranty Claims",
-    h1: "W&I Insurance and Warranty Claims: What M&A Lawyers Need to Know",
-    description:
-      "Guide to how W&I insurance has changed the warranty claim landscape.",
-    metaTitle: "W&I Insurance and Warranty Claims Guide | UK M&A",
-    metaDescription:
-      "Guide to W&I insurance and warranty claims in UK M&A. Subrogation, insurer as claimant, policy exclusions, and expert evidence requirements.",
-    sections: [
-      {
-        heading: "W&I Insurance Mechanics",
-        content: [
-          "Warranty and indemnity insurance allows the buyer to claim under an insurance policy for financial warranty breaches. The insurer pays the buyer and then pursues subrogation rights against the seller.",
-          "W&I has become market standard in UK M&A transactions above approximately £5M deal value. It has not reduced warranty claim disputes. It has changed who brings them.",
-        ],
-      },
-      {
-        heading: "Subrogation",
-        content: [
-          "After paying a W&I claim, the insurer acquires the buyer's rights against the seller. The insurer can pursue the seller for the amount paid, requiring proof that the warranty was indeed breached.",
-          "Forensic accountants provide expert evidence in both the initial claim against the insurer and any subsequent subrogation action against the seller.",
-        ],
-      },
-      {
-        heading: "Policy Exclusions",
-        content: [
-          "W&I policies typically exclude fundamental warranties (title, capacity), fraud, and matters known to the buyer at signing. The expert must address whether the claimed loss falls within covered warranty categories.",
-          "Policy limits are fixed, unlike SPA limitation periods which are negotiated. Early notification within the policy period is essential.",
-        ],
-      },
-    ],
-  },
+  // Rewritten on 2026-12-17 to target the searches people make (see guide-content/). Previous version:
+  // {
+  //   slug: "locked-box-leakage-guide",
+  //   title: "Locked Box Leakage Guide",
+  //   h1: "Locked Box Leakage: Identifying and Quantifying Permitted and Non-Permitted Value",
+  //   description:
+  //     "Guide to locked box leakage analysis and expert evidence.",
+  //   metaTitle: "Locked Box Leakage Guide | Expert Evidence UK",
+  //   metaDescription:
+  //     "Guide to locked box leakage in UK M&A. Leakage definition, permitted leakage, investigation methodology, and expert evidence requirements.",
+  //   sections: [
+  //     {
+  //       heading: "Locked Box Mechanics",
+  //       content: [
+  //         "In a locked box deal, the purchase price is fixed by reference to a historical balance sheet (the locked box date). The seller receives a daily accrual (interest on the locked box price) between the locked box date and completion.",
+  //         "In exchange, the seller warrants that no leakage has occurred after the locked box date. The buyer takes the economic risk of the business from the locked box date, not from completion.",
+  //       ],
+  //     },
+  //     {
+  //       heading: "Leakage Definition",
+  //       content: [
+  //         "Leakage is value extracted from the target by the seller or related parties between the locked box date and completion, contrary to the leakage provisions in the SPA. The SPA defines both leakage (prohibited) and permitted leakage (allowed).",
+  //         "Typical leakage includes dividends, management fees to the seller, bonuses above ordinary course levels, asset transfers to related parties, and any payment not in the ordinary course of business.",
+  //       ],
+  //     },
+  //     {
+  //       heading: "Investigation Methodology",
+  //       content: [
+  //         "The expert reviews bank statements, management accounts, board minutes, and payment records for the locked box period. Every payment and transfer involving the seller or related parties is identified and tested against the SPA leakage definition.",
+  //         "The expert distinguishes permitted leakage (expressly allowed under the SPA) from non-permitted leakage and quantifies the total recoverable amount.",
+  //       ],
+  //     },
+  //   ],
+  // },
+  lockedBoxGuide,
+  // Rewritten on 2026-12-17 to target the searches people make (see guide-content/). Previous version:
+  // {
+  //   slug: "wi-insurance-warranty-claims",
+  //   title: "W&I Insurance and Warranty Claims",
+  //   h1: "W&I Insurance and Warranty Claims: What M&A Lawyers Need to Know",
+  //   description:
+  //     "Guide to how W&I insurance has changed the warranty claim landscape.",
+  //   metaTitle: "W&I Insurance and Warranty Claims Guide | UK M&A",
+  //   metaDescription:
+  //     "Guide to W&I insurance and warranty claims in UK M&A. Subrogation, insurer as claimant, policy exclusions, and expert evidence requirements.",
+  //   sections: [
+  //     {
+  //       heading: "W&I Insurance Mechanics",
+  //       content: [
+  //         "Warranty and indemnity insurance allows the buyer to claim under an insurance policy for financial warranty breaches. The insurer pays the buyer and then pursues subrogation rights against the seller.",
+  //         "W&I has become market standard in UK M&A transactions above approximately £5M deal value. It has not reduced warranty claim disputes. It has changed who brings them.",
+  //       ],
+  //     },
+  //     {
+  //       heading: "Subrogation",
+  //       content: [
+  //         "After paying a W&I claim, the insurer acquires the buyer's rights against the seller. The insurer can pursue the seller for the amount paid, requiring proof that the warranty was indeed breached.",
+  //         "Forensic accountants provide expert evidence in both the initial claim against the insurer and any subsequent subrogation action against the seller.",
+  //       ],
+  //     },
+  //     {
+  //       heading: "Policy Exclusions",
+  //       content: [
+  //         "W&I policies typically exclude fundamental warranties (title, capacity), fraud, and matters known to the buyer at signing. The expert must address whether the claimed loss falls within covered warranty categories.",
+  //         "Policy limits are fixed, unlike SPA limitation periods which are negotiated. Early notification within the policy period is essential.",
+  //       ],
+  //     },
+  //   ],
+  // },
+  wiInsuranceGuide,
   {
     slug: "instructing-warranty-expert",
     title: "Instructing a Warranty Expert",

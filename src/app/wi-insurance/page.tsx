@@ -16,13 +16,14 @@ import { photoFor } from "@/lib/page-photos";
 const FAQS = [
   {
     question: "Is W&I insurance now standard in UK M&A deals?",
+    // Previously: "W&I insurance has become market standard in UK M&A transactions above approximately £5M deal value, with coverage extending to financial warranties, tax warranties, and in some policies, title warranties. ..." (the £5M threshold could not be sourced).
     answer:
-      "W&I insurance has become market standard in UK M&A transactions above approximately £5M deal value, with coverage extending to financial warranties, tax warranties, and in some policies, title warranties. The growth in W&I has not reduced warranty claim disputes. It has changed the parties involved, with insurers often funding and driving the litigation.",
+      "W&I insurance is now widely used in UK M&A, particularly in private equity deals and auctions. Policies usually cover the general warranties, the title and capacity warranties and the tax covenant, but not matters the buyer knew about. The growth in W&I has not reduced warranty claim disputes. It has changed the parties involved, with insurers often defending or driving the claim.",
   },
   {
     question: "What evidence do W&I insurers require in a claim?",
     answer:
-      "W&I insurers typically require notification within the policy limitation period, a detailed statement of the warranty breached, quantification of the loss, and cooperation in establishing and pursuing subrogation rights against the seller. Forensic accountant expert evidence is central to establishing quantum in any W&I claim of material size.",
+      "W&I insurers typically require notification within the policy limitation period, a detailed statement of the warranty breached, quantification of the loss, and cooperation with the insurer's investigation. (Buy-side policies usually waive subrogation against the seller except for fraud.) Forensic accountant expert evidence is central to establishing quantum in any W&I claim of material size.",
   },
 ];
 
@@ -66,9 +67,11 @@ export default function WIInsurancePage() {
 
           <h2>How W&I Changes Who Brings Claims</h2>
           <p>
-            In a W&I claim, the insurer pays the buyer under the policy and
-            then pursues its subrogation rights against the seller, or the
-            buyer pursues the insurer directly if the insurer refuses to pay.
+            {/* Previously: the insurer pays the buyer and then pursues its subrogation rights against the seller. */}
+            In a buy-side W&I claim, the buyer claims against the insurer rather
+            than the seller. Policies usually waive the insurer&apos;s right to
+            pursue the seller, except where the seller has committed fraud, so
+            the dispute is normally between the buyer and the insurer.
           </p>
         </Prose>
         <div className="my-6">
@@ -80,7 +83,7 @@ export default function WIInsurancePage() {
             rows={[
               [
                 "Buyer vs Seller",
-                "Buyer vs Insurer (or Insurer vs Seller by subrogation)",
+                "Buyer vs Insurer (Insurer vs Seller only in cases of seller fraud)",
               ],
               [
                 "Seller often individual (HNWI)",
@@ -91,8 +94,8 @@ export default function WIInsurancePage() {
                 "Insurer typically litigates differently",
               ],
               [
-                "Limitation period: negotiated",
-                "Policy limit: fixed by policy",
+                "Time limits and caps: negotiated in the SPA",
+                "Policy period, retention and limit: set by the policy",
               ],
             ]}
           />
@@ -110,8 +113,10 @@ export default function WIInsurancePage() {
 
           <h2>W&I Policy Limitations and Expert Evidence</h2>
           <p>
-            W&I policies typically exclude fundamental warranties (title,
-            capacity), fraud, and matters known to the buyer at signing. The
+            {/* Previously: "W&I policies typically exclude fundamental warranties (title, capacity), fraud, and matters known to the buyer at signing." Title and capacity warranties are normally covered. */}
+            W&I policies typically exclude matters disclosed or known to the
+            buyer at signing, forward-looking warranties, price adjustments and
+            any deal-specific exclusions, as well as the buyer&apos;s own fraud. The
             expert must address whether the claimed loss falls within the covered
             warranty categories and the policy period.
           </p>

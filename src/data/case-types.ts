@@ -218,14 +218,16 @@ export const CASE_TYPES: CaseType[] = [
       "Expert evidence for warranty and indemnity insurance claims in UK M&A.",
     metaTitle: "W&I Insurance Claim Expert Witness UK | W&I Claims",
     metaDescription:
-      "Expert witness for W&I insurance claims in UK M&A. Support buyer and insurer claims, subrogation analysis, and quantum assessment for warranty breaches.",
+      "Expert witness for W&I insurance claims in UK M&A. Support for insured buyers and insurers on breach and quantum assessment for warranty breaches.",
     relatedDisputeType: "/wi-insurance",
     relatedServices: ["W&I Insurance Claim Support"],
     content: [
       "Warranty and indemnity insurance allows M&A buyers to claim under an insurance policy for financial warranty breaches rather than directly against the seller. W&I has become standard in UK M&A for transactions above a certain size threshold.",
-      "In a W&I claim, the insurer pays the buyer under the policy and then pursues subrogation rights against the seller, or the buyer pursues the insurer directly if the insurer refuses to pay.",
+      // Previously: "In a W&I claim, the insurer pays the buyer under the policy and then pursues subrogation rights against the seller, ..."
+      "In a buy-side W&I claim, the buyer claims against the insurer rather than the seller. Policies usually waive the insurer's right to pursue the seller except where the seller has committed fraud, so the dispute is normally between the buyer and the insurer.",
       "The forensic accountant's role is the same in W&I claims: establishing the true financial position at completion and quantifying the diminution in value. However, W&I insurers typically conduct more rigorous expert evidence scrutiny.",
-      "W&I policies typically exclude fundamental warranties, fraud, and matters known to the buyer at signing. The expert must address whether the claimed loss falls within covered warranty categories and the policy period.",
+      // Previously: "W&I policies typically exclude fundamental warranties, fraud, and matters known to the buyer at signing. ..." Title and capacity warranties are normally covered.
+      "W&I policies typically exclude matters disclosed or known to the buyer at signing, forward-looking warranties, price adjustments and deal-specific exclusions. The expert must address whether the claimed loss falls within the cover and was notified within the policy period.",
     ],
     faqs: [
       {
@@ -236,7 +238,7 @@ export const CASE_TYPES: CaseType[] = [
       {
         question: "How does subrogation work in W&I claims?",
         answer:
-          "After paying a W&I claim, the insurer acquires subrogation rights against the seller, the right to pursue the seller for the amount paid. This typically requires proving the warranty was indeed breached. Forensic accountants provide expert evidence in both the claim against the insurer and any subsequent subrogation action.",
+          "After paying a claim, an insurer would normally step into the insured's rights against the seller (subrogation), but buy-side W&I policies usually waive this except where the seller has committed fraud. In practice, most W&I disputes are therefore between the buyer and the insurer, and forensic accountants provide evidence on breach and quantum in that claim.",
       },
     ],
   },

@@ -201,10 +201,12 @@ export default function HowClaimsWorkPage() {
 
           <h2>W&I Insurance: The Changed Landscape</h2>
           <p>
-            Warranty and indemnity insurance has become market standard in UK
-            M&A. Insurers now commonly fund and drive warranty claim litigation
-            through subrogation rights. Expert evidence in W&I claims faces
-            heightened scrutiny.{" "}
+            {/* Previously: "...Insurers now commonly fund and drive warranty claim litigation through subrogation rights." Buy-side policies usually waive subrogation except for seller fraud. */}
+            Warranty and indemnity insurance is now widely used in UK M&A. On
+            insured deals the buyer usually claims against the insurer rather
+            than the seller, and insurers scrutinise both breach and loss
+            closely, so expert evidence in W&I claims faces heightened
+            scrutiny.{" "}
             <Link href="/wi-insurance" className="font-medium text-accent hover:underline">
               Read our W&I insurance guide
             </Link>

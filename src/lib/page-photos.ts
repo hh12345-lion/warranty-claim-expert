@@ -43,6 +43,8 @@ const BY_PATH: Record<string, Photo> = {
   "/case-types/wi-insurance-claim": photos.lloydsAtrium,
   "/case-types/business-sale-fraud": photos.stockExchangeFloor,
 
+  "/guides/warranty-vs-indemnity": photos.ladyJustice,
+  "/guides/disclosure-letter-m-and-a": photos.royalExchange,
   "/guides/inspired-education-crombie-2025": photos.royalCourts,
   "/guides/completion-accounts-guide": photos.addingMachine,
   "/guides/earn-out-dispute-guide": photos.assemblyLine,

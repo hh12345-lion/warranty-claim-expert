@@ -72,6 +72,17 @@ export const WI_INSURANCE_LINKS: InternalLink[] = [
 ];
 
 const GUIDE_RELATED_LINKS: Record<string, InternalLink[]> = {
+  "warranty-vs-indemnity": [
+    { href: "/dispute-types/breach-of-warranty", label: "Breach of Warranty Claims" },
+    { href: "/guides/disclosure-letter-m-and-a", label: "The Disclosure Letter in M&A" },
+    { href: "/services/breach-of-warranty-loss-quantification", label: "Breach of Warranty Loss Quantification" },
+    { href: "/how-to-instruct", label: "How to Instruct an Expert" },
+  ],
+  "disclosure-letter-m-and-a": [
+    { href: "/guides/warranty-vs-indemnity", label: "Warranty vs Indemnity" },
+    { href: "/dispute-types/breach-of-warranty", label: "Breach of Warranty Claims" },
+    { href: "/how-to-instruct", label: "How to Instruct an Expert" },
+  ],
   "inspired-education-crombie-2025": [
     { href: "/dispute-types/breach-of-warranty", label: "Breach of Warranty Claims" },
     { href: "/how-warranty-claims-work", label: "How Warranty Claims Work" },
@@ -79,6 +90,7 @@ const GUIDE_RELATED_LINKS: Record<string, InternalLink[]> = {
   ],
   "completion-accounts-guide": [
     { href: "/dispute-types/completion-accounts", label: "Completion Accounts Disputes" },
+    { href: "/guides/locked-box-leakage-guide", label: "Locked Box Mechanism" },
     { href: "/how-to-instruct", label: "How to Instruct an Expert" },
   ],
   "earn-out-dispute-guide": [
@@ -87,6 +99,7 @@ const GUIDE_RELATED_LINKS: Record<string, InternalLink[]> = {
   ],
   "locked-box-leakage-guide": [
     { href: "/dispute-types/locked-box-disputes", label: "Locked Box Disputes" },
+    { href: "/guides/completion-accounts-guide", label: "Completion Accounts Explained" },
     { href: "/how-to-instruct", label: "How to Instruct an Expert" },
   ],
   "wi-insurance-warranty-claims": [

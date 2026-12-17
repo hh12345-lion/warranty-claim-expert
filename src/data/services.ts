@@ -170,10 +170,10 @@ export const SERVICES: Service[] = [
     title: "W&I Insurance Claim Support",
     shortTitle: "W&I Insurance Claim Support",
     description:
-      "Expert evidence for warranty claims brought under W&I policies, including insurer scrutiny and subrogation support.",
+      "Expert evidence for warranty claims brought under W&I policies, including the insurer's review of breach and quantum.",
     metaTitle: "W&I Insurance Claim Expert Witness UK | W&I Claims Support",
     metaDescription:
-      "Expert witness support for W&I insurance warranty claims. Quantify diminution in value, address insurer scrutiny, and support subrogation in UK M&A disputes.",
+      "Expert witness support for W&I insurance warranty claims. Quantify diminution in value, address insurer scrutiny, and support claims in UK M&A disputes.",
     methodology: [
       "Assess policy coverage and exclusions",
       "Quantify diminution in value for covered warranties",
@@ -181,7 +181,8 @@ export const SERVICES: Service[] = [
       "Address insurer expert scrutiny standards",
     ],
     content: [
-      "Warranty and indemnity insurance has become market standard in UK M&A. Insurers often fund and drive warranty claim litigation through subrogation rights against the seller.",
+      // Previously: "...Insurers often fund and drive warranty claim litigation through subrogation rights against the seller."
+      "Warranty and indemnity insurance is now widely used in UK M&A. On insured deals the buyer usually claims against the insurer rather than the seller, and insurers scrutinise both the breach and the loss closely.",
       "The forensic accountant's role in W&I claims is the same as in direct warranty claims: establishing the true financial position and quantifying diminution in value. However, W&I insurers typically conduct more rigorous expert evidence scrutiny.",
       "W&I policies typically exclude fundamental warranties, fraud, and matters known to the buyer at signing. The expert must address whether the claimed loss falls within covered warranty categories.",
     ],
@@ -194,12 +195,12 @@ export const SERVICES: Service[] = [
       {
         question: "How does subrogation work in W&I claims?",
         answer:
-          "After paying a claim, the insurer acquires subrogation rights against the seller, requiring proof the warranty was breached. Forensic accountants provide expert evidence in both the claim against the insurer and subsequent subrogation action.",
+          "After paying a claim, an insurer would normally step into the insured's rights against the seller (subrogation), but buy-side W&I policies usually waive this except where the seller has committed fraud. In practice, most W&I disputes are therefore between the buyer and the insurer, and forensic accountants provide evidence on breach and quantum in that claim.",
       },
       {
         question: "What evidence do W&I insurers require?",
         answer:
-          "Notification within the policy period, a detailed statement of the warranty breached, quantification of loss, and cooperation in pursuing subrogation. Forensic accountant expert evidence is central to establishing quantum.",
+          "Notification within the policy period, a detailed statement of the warranty breached, quantification of loss, and cooperation with the insurer's investigation. Forensic accountant expert evidence is central to establishing quantum.",
       },
     ],
   },

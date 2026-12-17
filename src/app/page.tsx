@@ -157,7 +157,8 @@ export default function HomePage() {
                 rows={[
                   ["Breach of warranty claims", "Increasing, buoyant deals market", "Quantuma / Law Society Scotland"],
                   ["W&I insurance adoption UK", "High, market standard for larger deals", "Industry practice"],
-                  ["W&I insurer as claimant", "Common, subrogation against seller", "Standard W&I terms"],
+                  // Previously: ["W&I insurer as claimant", "Common, subrogation against seller", "Standard W&I terms"],
+                  ["W&I insurer involved", "Common: the buyer claims against the insurer", "Standard W&I terms"],
                   ["ICAEW expert determination", "Most common resolution for completion accounts", "SPA standard clause"],
                   ["Key 2025 case", "Inspired Education v Crombie [2025] EWHC 1236", "High Court (Ch)"],
                   ["Expert evidence standard", "CPR Part 35", "Civil Procedure Rules"],

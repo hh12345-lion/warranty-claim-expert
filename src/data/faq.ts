@@ -35,7 +35,7 @@ export const FAQ_ITEMS = [
   {
     question: "How does W&I insurance affect warranty claims?",
     answer:
-      "W&I insurance has not eliminated warranty claim disputes. It has changed who brings them. Insurers often fund and drive litigation through subrogation rights against the seller. The forensic accountant's role remains the same, but insurers typically conduct more rigorous expert evidence scrutiny.",
+      "W&I insurance has not eliminated warranty claim disputes. It has changed who is involved: on insured deals the buyer usually claims against the insurer, and insurers pursue the seller only in cases of fraud. The forensic accountant's role remains the same, but insurers typically conduct more rigorous expert evidence scrutiny.",
   },
   {
     question: "What is earn-out accounting policy continuity?",
