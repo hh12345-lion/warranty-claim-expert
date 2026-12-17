@@ -1,4 +1,5 @@
 ﻿---
+seoTitle: "Reliable Financial Evidence in M&A Warranty Disputes"
 title: "What Makes Financial Evidence Reliable in an M&A Warranty Dispute?"
 description: "How solicitors and experts assess financial evidence in warranty claims, source, purpose, timing, supporting records, consistency, and assumptions."
 date: "2026-09-23"

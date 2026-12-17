@@ -1,4 +1,5 @@
 ---
+seoTitle: "How Experts Assess Accounting Warranty Claims"
 title: "Accounting Warranty Claims: How Experts Assess Whether Financial Statements Match the Agreed Accounting Basis"
 description: "How an expert compares warranted financial statements with the accounting basis an SPA specifies: policies, consistency, supporting records and the financial effect of any difference."
 date: "2026-10-08"
